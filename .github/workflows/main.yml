@@ -1,0 +1,29 @@
+name: Confused Whimsicott Bot
+
+on:
+  schedule:
+    # 毎時 2, 17, 32, 47分 に自動実行
+    - cron: '2,17,32,47 * * * *'
+  workflow_dispatch:
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install requests janome
+
+      - name: Run Confused Whimsicott Bot
+        env:
+          MISSKEY_TOKEN: ${{ secrets.MISSKEY_TOKEN }}
+        run: |
+          python bot.py
